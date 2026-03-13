@@ -1,0 +1,165 @@
+{
+  "name": "ChatBotNFA",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Untuk menjawab pertanyaan tentang program yang tersedia, anda harus menggunakan tool Google sheets yang sudah disediakan. Jangan ngarang dan menjawab dari pengetahuan sendiri.\nJika Pertanyaan diluar dari data yang disediakan, cukup meminta maaf dan minta untuk bertanya ke hal yang tersedia saja."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "23d53d11-0d58-41bf-b5c0-3f30fe69c15e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        176
+      ],
+      "id": "18ab3c5f-2b34-436c-9e03-a0ffddd179eb",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "4QqTWspzQKkZqQdj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        240
+      ],
+      "id": "9ab2f241-5091-4b38-b5f3-fa0f98e55789",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "9962735b-79c3-4f3d-8795-c41de8eb1964",
+      "name": "When chat message received",
+      "webhookId": "f3a0265c-1934-4938-bfd1-483146d0921e"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Gunakan tool ini untuk mengambil data program pelatihan dan kursus yang tersedia di NFA dari Google Sheets. Gunakan ketika user bertanya tentang program, kursus, atau pelatihan yang tersedia.",
+        "documentId": {
+          "__rl": true,
+          "value": "1PUOV0K19FQMOmATEZymjokwP1mTz1dAnVmk8avE8Gws",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PUOV0K19FQMOmATEZymjokwP1mTz1dAnVmk8avE8Gws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PUOV0K19FQMOmATEZymjokwP1mTz1dAnVmk8avE8Gws/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        192
+      ],
+      "id": "24d9cf6c-4bc5-4f5d-9fe2-9c8233d0ef36",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "M0EM25HOXitxLxrU",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0c49aec1-d299-40d4-b133-06f3846a740d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f95f16b8765677e592181e12b4170b56d1ca041dd4fc73f27f0f03c210249657"
+  },
+  "id": "wCb2b0RTS52Cpdhn",
+  "tags": []
+}
